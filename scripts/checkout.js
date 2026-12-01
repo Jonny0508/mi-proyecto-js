@@ -5,18 +5,28 @@ import {loadCart} from "../data/cart.js";
 //import '../data/cart-class.js';
 //import '../data/backend-practice.js';
 
+
 async function loadPage() {
+
+   try { 
+    // throw 'error1';
+
     await loadProductsFetch();
 
-     const value = await new Promise((resolve) => {
+     const value = await new Promise((resolve, reject) => {
+        // throw 'error2';
         loadCart(() => {
+         //reject('error3');
         resolve('value3');
         });
       });
-
+    } catch (error) {
+      console.log('error loading products, please check your internet connection');
+    }
     renderOrderSummary(); 
     renderPaymentSummary();
 }
+
 loadPage();
 
 /*
